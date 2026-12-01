@@ -58,7 +58,7 @@ const Navbar = () => {
   const navigate = useNavigate();
 
   const DashboardTravel = () => {
-    if (UserRole === "Owner") {
+    if ((UserRole === "Owner" || UserRole === "Admin")) {
       navigate("/Owner")
     } else {
       navigate("/dashboard")
