@@ -60,14 +60,14 @@ export default function DashboardLayout({ role }) {
                 return;
             }
 
-            if (tokenRole === "Owner" && role !== "Owner") {
+            if ((tokenRole === "Owner" || tokenRole === "Admin") && role !== "Owner") {
                 if (!location.pathname.startsWith("/Owner")) {
                     navigate("/Owner/profile", { replace: true });
                     return;
                 }
             }
 
-            if (tokenRole !== "Owner" && role === "Owner") {
+            if ((tokenRole !== "Owner" && tokenRole !== "Admin") && role === "Owner") {
                 if (location.pathname.startsWith("/Owner")) {
                     if (tokenRole === "User") {
                         navigate("/dashboard", { replace: true });
@@ -78,29 +78,29 @@ export default function DashboardLayout({ role }) {
                 }
             }
 
-            if ((tokenRole === "Owner" && role === "Owner") ||
-                (tokenRole !== "Owner" && role !== "Owner")) {
+            if (((tokenRole === "Owner" || tokenRole === "Admin") && role === "Owner") ||
+                ((tokenRole !== "Owner" && tokenRole !== "Admin") && role !== "Owner")) {
                 setRoleLoading(false);
                 return;
             }
 
             auth.getUserRole(idTracker()).then(fetchedRole => {
-                if (fetchedRole === "Owner" && tokenRole !== "Owner" && role !== "Owner") {
+                if ((fetchedRole === "Owner" || fetchedRole === "Admin") && (tokenRole !== "Owner" && tokenRole !== "Admin") && role !== "Owner") {
                     setRoleLoading(false);
                     return;
                 }
 
-                if (fetchedRole !== "Owner" && tokenRole === "Owner" && role === "Owner") {
+                if ((fetchedRole !== "Owner" && fetchedRole !== "Admin") && (tokenRole === "Owner" || tokenRole === "Admin") && role === "Owner") {
                     setRoleLoading(false);
                     return;
                 }
 
-                if (fetchedRole === "Owner" && role !== "Owner" && !location.pathname.startsWith("/Owner")) {
+                if ((fetchedRole === "Owner" || fetchedRole === "Admin") && role !== "Owner" && !location.pathname.startsWith("/Owner")) {
                     navigate("/Owner/profile", { replace: true });
                     return;
                 }
 
-                if (fetchedRole !== "Owner" && role === "Owner" && location.pathname.startsWith("/Owner")) {
+                if ((fetchedRole !== "Owner" && fetchedRole !== "Admin") && role === "Owner" && location.pathname.startsWith("/Owner")) {
                     navigate("/dashboard", { replace: true });
                     return;
                 }

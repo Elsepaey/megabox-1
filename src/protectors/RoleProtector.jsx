@@ -50,11 +50,11 @@ export default function RoleProtector({ children, requiredRole }) {
         return <Loading />
     }
 
-    if (role === requiredRole) {
+    if (role === requiredRole || (requiredRole === "Owner" && role === "Admin")) {
         return children;
     }
 
-    if (role === "Owner") {
+    if (role === "Owner" || role === "Admin") {
         return <Navigate to="/Owner/profile" replace />;
     }
 

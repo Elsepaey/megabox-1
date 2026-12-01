@@ -105,6 +105,7 @@ const LoginRoute = () => (
                   navigate('/dashboard');
                   break;
                 case 'Owner':
+                case 'Admin':
                   navigate('/Owner/profile');
                   break;
                 default:
