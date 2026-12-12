@@ -8,22 +8,6 @@ const MULTIPART_CONFIG = {
 };
 
 export const catalogsAdmin = {
-    listAvatars(params) {
-        return adminQuery(api.get('/admin/profile-avatars', { params: cleanParams(params) }));
-    },
-
-    updateAvatar(id, payload, fallback) {
-        return adminMutation(api.patch(`/admin/profile-avatars/${encodeURIComponent(id)}`, payload), fallback);
-    },
-
-    uploadAvatar(formData, fallback) {
-        return adminMutation(api.post('/profile-avatars', formData, MULTIPART_CONFIG), fallback);
-    },
-
-    deleteAvatar(id, fallback) {
-        return adminMutation(api.delete(`/profile-avatars/${encodeURIComponent(id)}`), fallback);
-    },
-
     listChannelIcons(params) {
         return adminQuery(api.get('/admin/channel-icons', { params: cleanParams(params) }));
     },

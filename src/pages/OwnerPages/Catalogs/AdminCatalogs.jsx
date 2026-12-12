@@ -10,7 +10,6 @@ import {
     AdminModal,
     AdminPage,
     AdminTable,
-    AdminTabs,
     FilterBar,
     StatusBadge,
 } from '../_shared/AdminUI';
@@ -21,8 +20,6 @@ import './AdminCatalogs.scss';
 export default function AdminCatalogs() {
     const { t, language } = useLanguage();
     const queryClient = useQueryClient();
-
-    const [activeTab, setActiveTab] = useState('avatars');
 
     // Upload modal state
     const [uploadOpen, setUploadOpen] = useState(false);
@@ -51,26 +48,15 @@ export default function AdminCatalogs() {
         return () => URL.revokeObjectURL(objectUrl);
     }, [uploadFile]);
 
-    const avatarsList = useAdminList(
-        'staff:catalog-avatars',
-        catalogsAdmin.listAvatars,
-        { initialFilters: { name: '', isActive: '' }, enabled: activeTab === 'avatars' },
-    );
-
-    const iconsList = useAdminList(
-        'staff:catalog-icons',
+    const currentQueryKey = 'staff:catalog-icons';
+    const currentList = useAdminList(
+        currentQueryKey,
         catalogsAdmin.listChannelIcons,
-        { initialFilters: { name: '', isActive: '' }, enabled: activeTab === 'icons' },
+        { initialFilters: { name: '', isActive: '' } },
     );
-
-    const currentList = activeTab === 'avatars' ? avatarsList : iconsList;
-    const currentQueryKey = activeTab === 'avatars' ? 'staff:catalog-avatars' : 'staff:catalog-icons';
 
     const uploadMutation = useMutation(
-        (formData) =>
-            activeTab === 'avatars'
-                ? catalogsAdmin.uploadAvatar(formData, t('staffCatalogs.uploadFailed'))
-                : catalogsAdmin.uploadChannelIcon(formData, t('staffCatalogs.uploadFailed')),
+        (formData) => catalogsAdmin.uploadChannelIcon(formData, t('staffCatalogs.uploadFailed')),
         {
             onSuccess: () => {
                 toast.success(t('staffCatalogs.uploadSuccess'), ToastOptions('success'));
@@ -84,10 +70,7 @@ export default function AdminCatalogs() {
     );
 
     const updateMutation = useMutation(
-        ({ id, payload }) =>
-            activeTab === 'avatars'
-                ? catalogsAdmin.updateAvatar(id, payload, t('staffCatalogs.updateFailed'))
-                : catalogsAdmin.updateChannelIcon(id, payload, t('staffCatalogs.updateFailed')),
+        ({ id, payload }) => catalogsAdmin.updateChannelIcon(id, payload, t('staffCatalogs.updateFailed')),
         {
             onSuccess: () => {
                 toast.success(t('staffCatalogs.updateSuccess'), ToastOptions('success'));
@@ -100,10 +83,7 @@ export default function AdminCatalogs() {
     );
 
     const deleteMutation = useMutation(
-        (id) =>
-            activeTab === 'avatars'
-                ? catalogsAdmin.deleteAvatar(id, t('staffCatalogs.deleteFailed'))
-                : catalogsAdmin.deleteChannelIcon(id, t('staffCatalogs.deleteFailed')),
+        (id) => catalogsAdmin.deleteChannelIcon(id, t('staffCatalogs.deleteFailed')),
         {
             onSuccess: () => {
                 toast.success(t('staffCatalogs.deleteSuccess'), ToastOptions('success'));
@@ -267,21 +247,10 @@ export default function AdminCatalogs() {
             actions={(
                 <button type="button" className="admin-btn admin-btn--primary" onClick={openUploadModal}>
                     <MdAddPhotoAlternate size={18} />
-                    {activeTab === 'avatars'
-                        ? t('staffCatalogs.uploadAvatar')
-                        : t('staffCatalogs.uploadIcon')}
+                    {t('staffCatalogs.uploadIcon')}
                 </button>
             )}
         >
-            <AdminTabs
-                active={activeTab}
-                onChange={setActiveTab}
-                tabs={[
-                    { key: 'avatars', label: t('staffCatalogs.tabAvatars') },
-                    { key: 'icons', label: t('staffCatalogs.tabChannelIcons') },
-                ]}
-            />
-
             <FilterBar
                 fields={filterFields}
                 values={currentList.filters}
@@ -290,11 +259,7 @@ export default function AdminCatalogs() {
             />
 
             <AdminTable
-                title={
-                    activeTab === 'avatars'
-                        ? t('staffCatalogs.tabAvatars')
-                        : t('staffCatalogs.tabChannelIcons')
-                }
+                title={t('staffCatalogs.tabChannelIcons')}
                 columns={columns}
                 rows={currentList.rows}
                 loading={currentList.isLoading}
@@ -306,11 +271,7 @@ export default function AdminCatalogs() {
 
             <AdminModal
                 open={uploadOpen}
-                title={
-                    activeTab === 'avatars'
-                        ? t('staffCatalogs.uploadAvatar')
-                        : t('staffCatalogs.uploadIcon')
-                }
+                title={t('staffCatalogs.uploadIcon')}
                 onClose={uploadMutation.isLoading ? undefined : () => setUploadOpen(false)}
             >
                 <form className="admin-form" onSubmit={handleUploadSubmit}>
