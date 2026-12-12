@@ -3,6 +3,7 @@ import { Outlet, useNavigate, useLocation } from 'react-router-dom'
 import Sidenav from '../components/Sidenav/Sidenav'
 import BottomNavigation from '../components/BottomNavigation/BottomNavigation'
 import DashboardHeader from '../components/DashboardHeader/DashboardHeader'
+import AdminShell from '../components/AdminShell/AdminShell'
 import { useAuth } from '../context/AuthContext'
 import { useCookies } from 'react-cookie';
 import { jwtDecode } from "jwt-decode";
@@ -65,7 +66,7 @@ export default function DashboardLayout({ role }) {
             const staffLayout = role === "Owner";
 
             if (tokenIsStaff && !staffLayout) {
-                navigate("/Owner/profile", { replace: true });
+                navigate("/Owner", { replace: true });
                 return;
             }
 
@@ -85,28 +86,23 @@ export default function DashboardLayout({ role }) {
         return <Loading />
 
 
+    // Staff dashboard: grouped sidebar shell instead of the bottom bar.
+    if (role === "Owner")
+        return <AdminShell />
+
     return <div className='flex justify-start items-center bg-[#f2f0f0] dark:bg-slate-900 transition-colors duration-300'>
-        {role !== "Owner" && (
-            <div className="sidnav">
-                <Sidenav role={role} />
-            </div>
-        )}
+        <div className="sidnav">
+            <Sidenav role={role} />
+        </div>
         <div className="min-h-screen w-full overflow-hidden pb-24 md:pb-4 dark:bg-slate-900 transition-colors duration-300">
             <DashboardHeader />
             <Outlet>
             </Outlet>
         </div>
-        {role === "User" && (
-            <BottomNavigation
-                role={role}
-                isPromoter={isPromoter}
-                userData={userData}
-            />
-        )}
-        {role === "Owner" && (
-            <BottomNavigation
-                role={role}
-            />
-        )}
+        <BottomNavigation
+            role={role}
+            isPromoter={isPromoter}
+            userData={userData}
+        />
     </div>
 }

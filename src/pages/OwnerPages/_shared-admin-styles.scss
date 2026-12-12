@@ -1,403 +1,278 @@
-@use "../../helpers/_variables.scss" as vars;
-@use "../../helpers/_mixins.scss" as mix;
-@use "../../helpers/_functions.scss" as fn;
+// Staff dashboard kit: page frame, cards, tables, buttons, badges.
+// Colours come from the CSS variables defined on .admin-shell
+// (components/AdminShell/AdminShell.scss), which also switch for dark mode.
+// Fallbacks keep the kit readable if a page renders outside the shell.
 
-// Shared Admin Page Styles
+// ---------- Page frame ----------
 .admin-page-container {
     width: 100%;
-    min-height: 100vh;
-    padding: 2rem 0;
-    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    padding: 28px 0 56px;
+    color: var(--a-text, #111827);
 
     &__wrapper {
-        max-width: 1400px;
+        max-width: 1280px;
         margin: 0 auto;
-        padding: 0 1.5rem;
+        padding: 0 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
 
-        @include fn.Breakpoints(mobile) {
-            padding: 0 1rem;
+        @media (max-width: 640px) {
+            padding: 0 16px;
         }
     }
 }
 
-// Admin Page Header
 .admin-page-header {
-    background: white;
-    border-radius: 1rem;
-    padding: 2rem;
-    margin-bottom: 2rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    border: 1px solid rgba(226, 232, 240, 0.8);
-
     &__content {
         display: flex;
-        align-items: center;
-        gap: 1.25rem;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 16px;
     }
 
+    // Kept for pages that pass an icon; shown small and quiet.
     &__icon {
-        width: 56px;
-        height: 56px;
-        color: vars.$BaseColor;
-        flex-shrink: 0;
-        padding: 0.75rem;
-        background: linear-gradient(135deg, rgba(55, 48, 163, 0.1) 0%, rgba(79, 70, 229, 0.1) 100%);
-        border-radius: 0.75rem;
+        display: none;
+    }
+
+    &__text {
+        flex: 1 1 320px;
+        min-width: 0;
     }
 
     &__title {
-        font-size: vars.$text-3xl;
-        font-weight: 700;
-        color: vars.$BaseColor;
         margin: 0;
-        letter-spacing: -0.025em;
+        font-size: 28px;
         line-height: 1.2;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--a-text, #111827);
+
+        @media (max-width: 640px) {
+            font-size: 22px;
+        }
     }
 
     &__subtitle {
-        font-size: vars.$text-base;
-        color: vars.$gray-600;
-        margin: 0.5rem 0 0 0;
-        font-weight: 400;
+        margin: 6px 0 0;
+        font-size: 14px;
         line-height: 1.5;
+        color: var(--a-muted, #4b5563);
     }
 
-    @include fn.Breakpoints(mobile) {
-        padding: 1.5rem;
-
-        &__icon {
-            width: 48px;
-            height: 48px;
-        }
-
-        &__title {
-            font-size: vars.$text-2xl;
-        }
-
-        &__subtitle {
-            font-size: vars.$text-sm;
-        }
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
     }
 }
 
-// Admin Table Container
+// ---------- Cards ----------
 .admin-table-container {
-    background: white;
-    border-radius: 1rem;
-    padding: 2rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    border: 1px solid rgba(226, 232, 240, 0.8);
-    overflow: hidden;
+    background: var(--a-surface, #fff);
+    border: 1px solid var(--a-border, #e5e7ef);
+    border-radius: var(--a-radius, 14px);
+    padding: 20px 24px;
+    min-width: 0;
+
+    @media (max-width: 640px) {
+        padding: 16px;
+    }
 
     &__header {
         display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 1.5rem;
         flex-wrap: wrap;
-        gap: 1rem;
-        padding-bottom: 1rem;
-        border-bottom: 2px solid vars.$gray-100;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    &__heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
     }
 
     &__title {
-        font-size: vars.$text-xl;
-        font-weight: 700;
-        color: vars.$BaseColor;
         margin: 0;
-        letter-spacing: -0.025em;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--a-text, #111827);
     }
 
     &__count {
-        font-size: vars.$text-sm;
-        color: vars.$gray-600;
-        font-weight: 500;
-        padding: 0.5rem 1rem;
-        background: vars.$gray-50;
-        border-radius: 0.5rem;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--a-muted, #4b5563);
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: var(--a-neutral-bg, #f3f4f6);
+    }
+}
+
+// Tables sit flush with the card edges.
+.admin-table-scroll {
+    width: auto;
+    margin: 0 -24px;
+    overflow-x: auto;
+    border-top: 1px solid var(--a-border, #e5e7ef);
+
+    @media (max-width: 640px) {
+        margin: 0 -16px;
     }
 
-    @include fn.Breakpoints(mobile) {
-        padding: 1.5rem;
+    .admin-table-container > &:last-child {
+        margin-bottom: -20px;
 
-        &__title {
-            font-size: vars.$text-lg;
+        @media (max-width: 640px) {
+            margin-bottom: -16px;
         }
     }
 }
 
-// Enhanced Table Styles
+// ---------- Tables ----------
 .admin-table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
 
-    thead {
-        background: linear-gradient(135deg, vars.$gray-50 0%, vars.$gray-100 100%);
+    th {
+        padding: 10px 16px;
+        text-align: start;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--a-muted, #4b5563);
+        background: var(--a-surface-2, #f9fafb);
+        border-bottom: 1px solid var(--a-border, #e5e7ef);
+        white-space: nowrap;
 
-        th {
-            padding: 1rem 1.25rem;
-            text-align: left;
-            font-size: vars.$text-sm;
-            font-weight: 600;
-            color: vars.$BaseColor;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            border-bottom: 2px solid vars.$gray-200;
-            white-space: nowrap;
-
-            &:first-child {
-                border-top-left-radius: 0.5rem;
-            }
-
-            &:last-child {
-                border-top-right-radius: 0.5rem;
-            }
-
-            @include fn.Breakpoints(mobile) {
-                padding: 0.75rem 0.5rem;
-                font-size: vars.$text-xs;
-            }
-        }
+        &:first-child { padding-inline-start: 24px; }
+        &:last-child { padding-inline-end: 24px; }
     }
 
-    tbody {
-        tr {
-            border-bottom: 1px solid vars.$gray-100;
-            transition: all 0.2s ease;
+    td {
+        padding: 12px 16px;
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--a-text-2, #374151);
+        border-bottom: 1px solid var(--a-border-soft, #eef0f5);
+        vertical-align: middle;
 
-            &:hover {
-                background: vars.$gray-50;
-                transform: translateY(-1px);
-                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-            }
+        &:first-child { padding-inline-start: 24px; }
+        &:last-child { padding-inline-end: 24px; }
+    }
 
-            &:last-child {
-                border-bottom: none;
-            }
+    tbody tr:last-child td {
+        border-bottom: 0;
+    }
 
-            td {
-                padding: 1.25rem 1.25rem;
-                font-size: vars.$text-sm;
-                color: vars.$gray-700;
-                font-weight: 400;
-                line-height: 1.5;
+    tbody tr {
+        transition: background-color 0.12s ease;
 
-                @include fn.Breakpoints(mobile) {
-                    padding: 0.75rem 0.5rem;
-                    font-size: vars.$text-xs;
-                }
-            }
+        &:hover td {
+            background: var(--a-surface-2, #f9fafb);
         }
     }
 }
 
-// Status Badge
+// ---------- Status badges ----------
 .status-badge {
     display: inline-flex;
     align-items: center;
-    padding: 0.375rem 0.875rem;
-    border-radius: 9999px;
-    font-size: vars.$text-xs;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
     font-weight: 600;
+    line-height: 1.6;
+    white-space: nowrap;
     text-transform: capitalize;
-    letter-spacing: 0.025em;
 
-    &.status-pending {
-        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-        color: #92400e;
-        box-shadow: 0 2px 4px rgba(146, 64, 14, 0.1);
+    &::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.8;
     }
 
-    &.status-approved {
-        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-        color: #065f46;
-        box-shadow: 0 2px 4px rgba(6, 95, 70, 0.1);
-    }
-
-    &.status-rejected {
-        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-        color: #991b1b;
-        box-shadow: 0 2px 4px rgba(153, 27, 27, 0.1);
-    }
+    &.status-pending { background: var(--a-warning-bg, #fffbeb); color: var(--a-warning, #92400e); }
+    &.status-approved { background: var(--a-success-bg, #ecfdf5); color: var(--a-success, #047857); }
+    &.status-rejected { background: var(--a-danger-bg, #fef2f2); color: var(--a-danger, #b91c1c); }
 }
 
-// Admin Button Styles
+// ---------- Buttons ----------
 .admin-btn {
-    padding: 0.625rem 1.25rem;
-    border-radius: 0.5rem;
-    font-size: vars.$text-sm;
-    font-weight: 600;
-    transition: all 0.2s ease;
-    border: none;
-    cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    letter-spacing: 0.025em;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: var(--a-radius-sm, 10px);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 
     &--primary {
-        background: linear-gradient(135deg, vars.$BaseColor 0%, vars.$Secondcolor 100%);
-        color: white;
-        box-shadow: 0 4px 6px -1px rgba(55, 48, 163, 0.3);
+        background: var(--a-primary, #4f46e5);
+        color: var(--a-on-primary, #fff);
 
-        &:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px -1px rgba(55, 48, 163, 0.4);
+        &:hover:not(:disabled) {
+            background: var(--a-primary-hover, #4338ca);
+            color: var(--a-on-primary, #fff);
         }
     }
 
     &--secondary {
-        background: white;
-        color: vars.$BaseColor;
-        border: 2px solid vars.$gray-200;
+        background: var(--a-surface, #fff);
+        color: var(--a-text-2, #374151);
+        border-color: var(--a-border, #e5e7ef);
 
-        &:hover {
-            border-color: vars.$BaseColor;
-            background: vars.$gray-50;
+        &:hover:not(:disabled) {
+            background: var(--a-hover, #f3f4f8);
+            color: var(--a-text, #111827);
         }
     }
 }
 
-// Empty State
+// ---------- Empty state ----------
 .admin-empty-state {
+    padding: 48px 16px;
     text-align: center;
-    padding: 4rem 2rem;
-    color: vars.$gray-500;
 
     &__icon {
-        font-size: 4rem;
-        margin-bottom: 1rem;
-        opacity: 0.5;
+        font-size: 40px;
+        margin-bottom: 12px;
+        color: var(--a-subtle, #6b7280);
     }
 
     &__title {
-        font-size: vars.$text-xl;
+        font-size: 16px;
         font-weight: 600;
-        color: vars.$gray-700;
-        margin-bottom: 0.5rem;
+        color: var(--a-text, #111827);
+        margin-bottom: 4px;
     }
 
     &__message {
-        font-size: vars.$text-base;
-        color: vars.$gray-500;
+        margin: 0;
+        font-size: 14px;
+        color: var(--a-subtle, #6b7280);
     }
 }
 
-// Dark Mode Styles
-.dark {
-    .admin-page-container {
-        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-    }
-
-    .admin-page-header {
-        background: rgba(30, 41, 59, 0.8);
-        border-color: rgba(99, 102, 241, 0.3);
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
-
-        &__title {
-            color: #f1f5f9;
-        }
-
-        &__subtitle {
-            color: #cbd5e1;
-        }
-    }
-
-    .admin-table-container {
-        background: rgba(30, 41, 59, 0.8);
-        border-color: rgba(99, 102, 241, 0.3);
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
-
-        &__title {
-            color: #f1f5f9;
-        }
-
-        &__count {
-            color: #cbd5e1;
-            background: rgba(30, 41, 59, 0.6);
-        }
-
-        &__header {
-            border-color: rgba(99, 102, 241, 0.3);
-        }
-    }
-
-    .admin-table {
-        thead {
-            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
-
-            th {
-                color: #f1f5f9;
-                border-color: rgba(99, 102, 241, 0.3);
-            }
-        }
-
-        tbody {
-            tr {
-                border-color: rgba(99, 102, 241, 0.2);
-
-                &:hover {
-                    background: rgba(30, 41, 59, 0.6);
-                }
-
-                td {
-                    color: #cbd5e1;
-                }
-            }
-        }
-    }
-
-    .admin-btn {
-        &--secondary {
-            background: rgba(30, 41, 59, 0.6);
-            color: #f1f5f9;
-            border-color: rgba(99, 102, 241, 0.3);
-
-            &:hover {
-                background: rgba(30, 41, 59, 0.8);
-                border-color: rgba(99, 102, 241, 0.5);
-            }
-        }
-    }
-
-    .admin-empty-state {
-        color: #cbd5e1;
-
-        &__title {
-            color: #f1f5f9;
-        }
-
-        &__message {
-            color: #cbd5e1;
-        }
-    }
-
-    // Pagination dark mode (for all admin pages)
-    .admin-users-pagination {
-        background: rgba(30, 41, 59, 0.8) !important;
-        border-color: rgba(99, 102, 241, 0.3) !important;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
-
-        &__btn {
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.8), rgba(79, 70, 229, 0.8)) !important;
-            filter: brightness(0.85) saturate(1.1) !important;
-            color: white !important;
-
-            &:hover:not(:disabled) {
-                background: linear-gradient(135deg, rgba(79, 70, 229, 0.9), rgba(67, 56, 202, 0.9)) !important;
-                box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4) !important;
-            }
-
-            &:disabled {
-                opacity: 0.5 !important;
-            }
-        }
-
-        &__info {
-            color: var(--color-indigo-300) !important;
-            font-weight: 600 !important;
-        }
-    }
+// Cards grouped inside a page's own wrapper still get spacing
+// (direct children of the page wrapper use its gap instead).
+:not(.admin-page-container__wrapper) > .admin-table-container + .admin-table-container {
+    margin-top: 20px;
 }

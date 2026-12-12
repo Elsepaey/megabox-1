@@ -1,0 +1,44 @@
+{
+  "staffShell": {
+    "console": "Admin console",
+    "navLabel": "Admin navigation",
+    "jumpTo": "Jump to page…",
+    "noMatches": "No matching pages",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "profile": "My profile",
+    "logout": "Sign out",
+    "switchLanguage": "Switch language",
+    "darkMode": "Switch to dark mode",
+    "lightMode": "Switch to light mode",
+    "accountMenu": "Account menu",
+    "pendingCount": "{{count}} waiting",
+    "groups": {
+      "overview": "Overview",
+      "people": "People",
+      "moderation": "Moderation",
+      "money": "Money",
+      "content": "Content",
+      "engagement": "Engagement",
+      "platform": "Platform"
+    },
+    "roles": {
+      "Owner": "Owner",
+      "Admin": "Admin"
+    }
+  },
+  "staffOverview": {
+    "title": "Overview",
+    "subtitle": "Users, storage and the work waiting for review.",
+    "newUsersHint": "{{count}} new in the last 30 days",
+    "storageUsed": "Storage used",
+    "storageHint": "Across {{count}} files",
+    "needsAttention": "Needs attention",
+    "pendingReports": "Pending reports",
+    "pendingWithdrawals": "Withdrawals to review",
+    "pendingComplaints": "Open complaints",
+    "allClear": "Nothing waiting",
+    "content": "Content",
+    "activity": "Views and downloads"
+  }
+}

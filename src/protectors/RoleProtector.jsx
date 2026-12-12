@@ -46,7 +46,7 @@ export default function RoleProtector({ children, requiredRole }) {
     }
 
     if (isStaffRole(role)) {
-        return <Navigate to="/Owner/profile" replace />;
+        return <Navigate to="/Owner" replace />;
     }
 
     if (role === "User") {
