@@ -1,0 +1,44 @@
+{
+  "staffShell": {
+    "console": "لوحة الإدارة",
+    "navLabel": "تنقّل لوحة الإدارة",
+    "jumpTo": "انتقل إلى صفحة…",
+    "noMatches": "لا توجد صفحات مطابقة",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "profile": "ملفي الشخصي",
+    "logout": "تسجيل الخروج",
+    "switchLanguage": "تغيير اللغة",
+    "darkMode": "التبديل إلى الوضع الداكن",
+    "lightMode": "التبديل إلى الوضع الفاتح",
+    "accountMenu": "قائمة الحساب",
+    "pendingCount": "{{count}} بانتظار المراجعة",
+    "groups": {
+      "overview": "نظرة عامة",
+      "people": "الأشخاص",
+      "moderation": "الإشراف",
+      "money": "المال",
+      "content": "المحتوى",
+      "engagement": "التفاعل",
+      "platform": "المنصة"
+    },
+    "roles": {
+      "Owner": "المالك",
+      "Admin": "مشرف"
+    }
+  },
+  "staffOverview": {
+    "title": "نظرة عامة",
+    "subtitle": "المستخدمون والتخزين والمهام التي تنتظر المراجعة.",
+    "newUsersHint": "{{count}} جديد خلال آخر 30 يومًا",
+    "storageUsed": "المساحة المستخدمة",
+    "storageHint": "عبر {{count}} ملف",
+    "needsAttention": "يحتاج إلى اهتمام",
+    "pendingReports": "بلاغات معلّقة",
+    "pendingWithdrawals": "سحوبات للمراجعة",
+    "pendingComplaints": "شكاوى مفتوحة",
+    "allClear": "لا شيء بالانتظار",
+    "content": "المحتوى",
+    "activity": "المشاهدات والتنزيلات"
+  }
+}

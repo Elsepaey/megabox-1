@@ -18,7 +18,7 @@ function resolveRedirectPath(data) {
         }
     }
     if (role === 'Owner' || role === 'Admin') {
-        return '/Owner/profile';
+        return '/Owner';
     }
     return '/dashboard';
 }
