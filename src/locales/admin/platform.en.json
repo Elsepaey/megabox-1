@@ -144,8 +144,8 @@
     "colSpunAt": "Spun At"
   },
   "staffCatalogs": {
-    "title": "Media Catalogs",
-    "subtitle": "Manage profile avatars and channel icons available in the app",
+    "title": "Channel Icons",
+    "subtitle": "Manage the channel icons available in the app",
     "tabAvatars": "Profile Avatars",
     "tabChannelIcons": "Channel Icons",
     "uploadAvatar": "Upload Avatar",
@@ -171,8 +171,8 @@
     "deleteSuccess": "Item deleted",
     "deleteFailed": "Failed to delete item",
     "deleteConfirmTitle": "Delete Catalog Item",
-    "deleteConfirmDesc": "Delete \"{{name}}\"? Deletion only succeeds if no profile or channel currently uses this image.",
-    "deleteAssignedConflict": "This item is currently assigned to one or more profiles or channels and cannot be deleted. Retire it instead so new users cannot pick it while existing assignments stay intact.",
+    "deleteConfirmDesc": "Delete \"{{name}}\"? Deletion only succeeds if no channel currently uses this icon.",
+    "deleteAssignedConflict": "This icon is currently used by one or more channels and cannot be deleted. Retire it instead so new channels cannot pick it while existing channels keep it.",
     "validationName": "Name must be between 1 and 100 characters.",
     "validationImage": "Please choose an image file.",
     "colPreview": "Preview",
