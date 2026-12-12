@@ -35,7 +35,7 @@ api.interceptors.request.use(
 // ---------------------------------------------------------------------------
 // Refresh-on-401 interceptor.
 //
-// Only the FIRST 401 from a non-/auth/refresh, non-/auth/logout call triggers a
+// Only the FIRST 401 from a non-auth call triggers a
 // refresh attempt. While a refresh is in flight, queued requests await its
 // outcome rather than firing parallel refresh calls.
 //
