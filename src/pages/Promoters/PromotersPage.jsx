@@ -66,9 +66,7 @@ export default function PromotersPage() {
     const title = language === 'ar' 
         ? 'برنامج المروجين – اربح من مشاركة المنصة' 
         : 'Promoters Program – Earn by Sharing';
-    const description = language === 'ar'
-        ? 'انضم إلى برنامج المروجين واكسب من كل تسجيل ومشاهدة وتحميل. سجّل مجاناً وابدأ الربح اليوم.'
-        : 'Join our promoters program and earn from every signup, view, and download. Register for free and start earning today.';
+    const description = t('promotersPage.hero.description');
     const ogImage = language === 'ar' 
         ? '/images/og/promoters-ar.jpg' 
         : '/images/og/promoters-en.jpg';

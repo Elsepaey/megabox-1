@@ -1,0 +1,18 @@
+.referral-settings {
+    display: grid;
+    gap: 20px;
+
+    &__body { padding: 20px; }
+    &__body p { margin: 0 0 12px; color: var(--a-subtle, #6b7280); }
+    &__fieldset { border: 1px solid var(--a-input-border, #d1d5db); border-radius: 10px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+    &__fieldset legend { font-weight: 600; padding-inline: 6px; }
+    &__group { display: grid; gap: 12px; border-bottom: 1px solid var(--a-input-border, #d1d5db); padding-bottom: 16px; }
+    &__group button, &__fieldset > button { justify-self: start; }
+    &__actions, &__lookup { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+    &__lookup { margin-bottom: 20px; }
+    &__lookup .admin-field { flex: 1 1 220px; }
+    &__notice { white-space: pre-line; overflow-wrap: anywhere; }
+    &__event { border-bottom: 1px solid var(--a-input-border, #d1d5db); padding: 12px 0; }
+    &__event summary { cursor: pointer; overflow-wrap: anywhere; }
+    &__event pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow: auto; font-size: 12px; }
+}

@@ -156,6 +156,7 @@ export default function BottomNavigation({ role, isPromoter, userData }) {
                 { path: '/Owner', icon: HiChartBar, label: t("staffNav.analytics"), key: 'staffAnalytics', exact: true },
                 { path: '/Owner/Users', icon: HiUsers, label: t("staffNav.users"), key: 'staffUsers' },
                 { path: '/Owner/AllPromoters', icon: HiUserGroup, label: t("staffNav.promoters"), key: 'staffPromoters', match: ['/Owner/Promoter/'] },
+                { path: '/Owner/Referrals', icon: HiLink, label: t("staffNav.referrals"), key: 'staffReferrals' },
                 { path: '/Owner/Reports', icon: HiFlag, label: t("staffNav.reports"), key: 'staffReports' },
                 { path: '/Owner/Complaints', icon: HiChatBubbleLeftRight, label: t("staffNav.complaints"), key: 'staffComplaints' },
                 { path: '/Owner/Shares', icon: HiLink, label: t("staffNav.shares"), key: 'staffShares' },

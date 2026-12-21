@@ -2,6 +2,7 @@ import {
     HiOutlineSquares2X2,
     HiOutlineUsers,
     HiOutlineMegaphone,
+    HiOutlineUserGroup,
     HiOutlineFlag,
     HiOutlineChatBubbleLeftRight,
     HiOutlineBanknotes,
@@ -36,6 +37,7 @@ export const ADMIN_NAV = [
         items: [
             { key: 'users', path: '/Owner/Users', icon: HiOutlineUsers, match: ['/Owner/UserStats'] },
             { key: 'promoters', path: '/Owner/AllPromoters', icon: HiOutlineMegaphone, match: ['/Owner/Promoter/'] },
+            { key: 'referrals', path: '/Owner/Referrals', icon: HiOutlineUserGroup },
         ],
     },
     {

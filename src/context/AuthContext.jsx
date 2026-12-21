@@ -85,6 +85,7 @@ export const AuthProvider = ({ children }) => {
     const u = data?.user;
     if (!accessToken) return null;
 
+    sessionStorage.removeItem('pendingPromoterInvite');
     setToken("MegaBox", accessToken, { path: '/', maxAge: 30 * 24 * 60 * 60 });
     if (refreshToken) authStorage.setRefreshToken(refreshToken);
     setUser(u || null);
@@ -135,27 +136,13 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const signup = async (username, email, password, confirmationPassword, privacyPolicyVersion = null) => {
+  const signup = async (values) => {
     try {
       setLoading(true);
       setError(null);
-      await authService.signup(username, email, password, confirmationPassword, privacyPolicyVersion);
-      setTempEmail(email);
-      setLoading(false);
-      return true;
-    } catch (err) {
-      setError(err.message || 'Signup failed');
-      setLoading(false);
-      return false;
-    }
-  };
-
-
-  const signupWithRef = async (username, email, password, confirmationPassword, ref, privacyPolicyVersion = null) => {
-    try {
-      setLoading(true);
-      setError(null);
-      await authService.signupWithRef(username, email, password, confirmationPassword, ref, privacyPolicyVersion);
+      await authService.signup(values);
+      sessionStorage.removeItem('pendingPromoterInvite');
+      const { email } = values;
       setTempEmail(email);
       setLoading(false);
       return true;
@@ -355,7 +342,6 @@ export const AuthProvider = ({ children }) => {
       UploadFile,
       DeleteFile,
       ChangeFileName,
-      signupWithRef,
       persistAuthSuccess,
       logout
     }}>

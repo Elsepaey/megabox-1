@@ -1,0 +1,27 @@
+.referral-finance__body {
+    padding: 1rem;
+}
+
+.referral-finance__signal {
+    display: block;
+    margin-block: 0.25rem;
+}
+
+.referral-finance__warning {
+    font-weight: 600;
+}
+
+.referral-finance__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.referral-finance__summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+
+    dt { font-weight: 600; }
+    dd { margin: 0.25rem 0 0; }
+}

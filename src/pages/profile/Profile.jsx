@@ -7,6 +7,7 @@ import { premiumService } from '../../services/premiumService';
 import { toast } from 'react-toastify';
 import { FaCamera, FaTrash, FaEdit, FaSave, FaTimes, FaCrown, FaUser, FaSignOutAlt } from 'react-icons/fa';
 import { ToastOptions } from '../../helpers/ToastOptions';
+import { referralLink } from '../../utils/referralLink';
 import './Profile.scss';
 import { useCookies } from 'react-cookie';
 import { useLanguage } from '../../context/LanguageContext';
@@ -55,6 +56,8 @@ export default function Profile() {
         isStaffFromRole ||
         userData?.role === 'Owner' ||
         userData?.role === 'Admin';
+
+    const invitation = userData?.isPromoter && !isStaff ? referralLink(userData.referralLink) : '';
 
     const { data: userStorage } = useQuery(
         'userStorageUsage',
@@ -339,8 +342,7 @@ export default function Profile() {
                                 )}
                             </motion.div>
 
-                            {/* Personal Referral Link Section - hidden for staff */}
-                            {!isStaff && (
+                            {invitation && (
                                 <div className="mt-4 sm:mt-5 md:mt-6 lg:mt-8">
                                     <h2 className="text-sm sm:text-base md:text-lg font-semibold text-indigo-900 mb-2 sm:mb-3">
                                         {t('profile.personalLink')}
@@ -349,19 +351,18 @@ export default function Profile() {
                                         <input
                                             type="text"
                                             readOnly
-                                            value={
-                                                userData?.referralLink ||
-                                                `${window.location.origin}/register?ref=${userData?._id}`
-                                            }
+                                            dir="ltr"
+                                            value={invitation}
                                             className="flex-1 px-2 sm:px-3 py-1.5 sm:py-2 border-2 border-indigo-200 rounded-md text-xs sm:text-sm text-indigo-900 bg-white focus:border-indigo-400 focus:outline-none truncate"
                                         />
                                         <motion.button
-                                            onClick={() => {
-                                                const linkToCopy =
-                                                    userData?.referralLink ||
-                                                    `${window.location.origin}/register?ref=${userData?._id}`;
-                                                navigator.clipboard.writeText(linkToCopy);
-                                                toast.success(t('profile.linkCopied'), ToastOptions('success'));
+                                            onClick={async () => {
+                                                try {
+                                                    await navigator.clipboard.writeText(invitation);
+                                                    toast.success(t('profile.linkCopied'), ToastOptions('success'));
+                                                } catch {
+                                                    toast.error(t('referral.copyFailed'), ToastOptions('error'));
+                                                }
                                             }}
                                             whileHover={{ scale: 1.05 }}
                                             whileTap={{ scale: 0.95 }}

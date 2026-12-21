@@ -1,0 +1,29 @@
+{
+  "adminReferralFinance": {
+    "operations": {
+      "title": "Processing health", "accrual": "Capture mode", "paused": "Worker paused", "payouts": "Referral payouts enabled",
+      "queued": "Unprocessed views", "oldest": "Oldest queued earning", "overdue": "Overdue expirations",
+      "reviews": "Open reviews", "frozen": "Frozen live lots", "blocked": "Blocked live lots",
+      "failedExports": "Failed unexpired exports", "pendingCorrections": "Corrections awaiting review",
+      "yes": "Yes", "no": "No", "off": "Off", "live": "Live", "preview": "Preview",
+      "warning": "Processing is paused or funds are blocked. Check the queue and reconciliation before releasing funds."
+    },
+    "reference": "Payment provider reference",
+    "funded": "Funded by referrals",
+    "base": "Source earnings",
+    "reserved": "Reserved",
+    "paid": "Paid",
+    "reviewEffect": "Hold this referral's unpaid commissions and block affected payouts. Other earnings are unaffected.",
+    "rejectEffect": "Rejecting reverses this referral's commissions. Amounts already paid are recorded as referral debt.",
+    "closeReviewEffect": "Clear the hold without changing the referral term. Only mature, eligible funds may become available.",
+    "alerts": "Referral risk alerts",
+    "alertsHint": "Latest 100 alerts at most. Signals are indicators for review, not proof of abuse.",
+    "date": "Date", "inviter": "Inviter ID", "invitee": "Invitee ID", "signals": "Signals", "review": "Review", "reviewOpen": "Open", "reviewClosed": "Closed", "action": "Action", "inspect": "Inspect referral", "noAlerts": "No risk alerts.",
+    "signal": { "CROSS_ACCOUNT_BURST": "Cross-account activity burst", "REUSED_DEVICE": "Reused device", "ACCOUNT_SIMILARITY": "Account similarity", "REPEATED_INVITE_NETWORK": "Repeated invite network", "SIGNUP_DEVICE_REUSE": "Reused signup device", "HIGH_VOLUME_SIGNUP_IP": "High-volume shared signup network", "unknown": "Other risk signal" },
+    "riskTitle": "Referral risk settings", "riskScope": "These settings govern referral risk assessment, not commission rates or payouts. At least two corroborating signals are required for an automatic hold.",
+    "mode": "Mode", "monitor": "Monitor", "enforce": "Enforce", "monitorWarning": "Monitor records signals without automatically holding referrals.", "enforceWarning": "Enforce can automatically place qualifying referrals under review; changing this setting affects risk assessments.",
+    "minViews": "Minimum views (2–10,000)", "minAccounts": "Minimum accounts (2–100)", "windowHours": "Activity window in hours (1–24)", "reason": "Reason (3–500 characters)", "validation": "Check the thresholds and enter a reason of 3–500 characters.", "publish": "Publish risk settings", "reload": "Reload", "saved": "Risk settings published.", "stale": "These settings changed since they were loaded. Reload before publishing.", "failed": "Request failed.",
+    "commissions": "Referral commission history", "commissionScope": "View-based referral commission entries for this relationship. Preview entries are simulations, not payable earnings. A paid status reflects ledger accounting, not a separate payout confirmation.", "noCommissions": "No commission entries.", "earnedAt": "Earned at", "maturesAt": "Matures at", "source": "Source", "sourceId": "Source ID", "view": "View", "live": "Live", "preview": "Preview", "rate": "Rate", "amount": "Amount (USD)", "reversed": "Reversed (USD)", "status": "Status", "statusLabels": { "Pending": "Pending", "Approved": "Approved", "Frozen": "Frozen", "Paid": "Paid", "Reversed": "Reversed" },
+    "reconciliation": "Daily reconciliation", "reconciliationHint": "Latest daily referral ledger reconciliation; discrepancies require investigation and do not confirm a payout.", "noReconciliation": "No daily reconciliation report is available.", "checkedAt": "Checked at", "checked": "Items checked", "discrepancies": "Discrepancies"
+  }
+}

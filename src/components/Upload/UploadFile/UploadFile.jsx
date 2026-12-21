@@ -164,7 +164,8 @@ export default function UploadFile({ ToggleUploadFile, refetch, insideFile, id, 
         const detail = uploadDetails[index];
         if (!detail?.fileId) return;
 
-        uploadOrchestrator.cancelUpload(detail.fileId, { isVideo: detail.isVideo });
+        uploadOrchestrator.cancelUpload(detail.fileId, { isVideo: detail.isVideo })
+            .catch(() => console.warn('Upload cancellation not confirmed; the inactive reservation will expire.'));
         RemoveFile(index);
     };
 
