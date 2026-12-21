@@ -203,22 +203,6 @@ export const userService = {
         }
     },
 
-    getReferralStats: async ({ page = 1, limit = 20 } = {}, token) => {
-        try {
-            const headers = {};
-            if (token) {
-                headers.Authorization = `Bearer ${token}`;
-            }
-            const response = await api.get('/users/referrals', {
-                params: { page, limit },
-                headers
-            });
-            return response.data;
-        } catch (error) {
-            throw error.response?.data || error.message;
-        }
-    },
-
     deleteProfileImage: async (token) => {
         try {
             const headers = {};

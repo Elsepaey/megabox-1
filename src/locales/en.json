@@ -1,4 +1,10 @@
 {
+  "promoterReferral": {
+    "title":"Referral program","refresh":"Refresh","refreshing":"Refreshing…","error":"Could not load this information.","retry":"Try again","empty":"No referrals found.","link":"Referral link","copy":"Copy","copied":"Link copied","share":"Share","copyError":"Could not copy the link.","shareError":"Could not share the link.","admission":"Admissions","accrual":"Commission accrual","payouts":"Payouts","enabled":"Enabled","disabled":"Disabled","open":"Open","limit":"Referral limit reached","campaign":"Campaign unavailable","inactive":"Inactive","off":"Off","preview":"Preview only","live":"Live","rate":"Commission rate","duration":"Duration","days":"days","hours":"hours","minutes":"minutes","closed":"Closed","usage":"Referral usage","unlimited":"Unlimited","starts":"Campaign starts","ends":"Campaign ends","campaignName":"Campaign",
+    "rules":"Commissions start when a referred promoter is approved, apply to one level only, and are based only on eligible credited views during the referral period. They stop at expiry. Reviews and holds can restrict earnings or payouts; admission, accrual and payout settings are separate.","counts":"Referrals","total":"All referrals","promoters":"Promoters","registrations":"Registered, not enrolled","finances":"Commission and eligible earnings","financeNote":"Cumulative live credited views only; no installs or preview amounts. Pending, frozen and approved are remaining portions after reservations and payments. Reserved, paid, reversed and debt are shown separately; do not add overlapping totals. Approved is not necessarily available to withdraw.",
+    "base":"Eligible source earnings (commission base)","earned":"Gross commission earned","net":"Net after reversals","pending":"Pending","frozen":"Frozen","approved":"Approved","reserved":"Reserved","paid":"Paid","reversed":"Reversed","debt":"Debt","available":"Available to withdraw","search":"Search by name","status":"Status","all":"All statuses","name":"Name","referred":"Referred","start":"Approved / starts","end":"Expires","remaining":"Remaining","details":"Details","close":"Close details","periods":"Commission rate periods","from":"From","to":"To","ongoing":"Ongoing","movements":"Movement history","movementNote":"Movements describe changes and are not additive earnings.","noMovements":"No movements.","noPeriods":"No rate periods.","hold":"A review or hold may temporarily restrict commission or payout. A rejection means the referral is not eligible; contact support for help.","notEnrolled":"Not enrolled as a promoter","unknown":"Unnamed account","previous":"Previous","next":"Next","page":"Page","of":"of","asOf":"Server time","noEnd":"No expiry","now":"Expired","load":"Loading…",
+    "Pending":"Pending","Active":"Active","Under Review":"Under review","Suspended":"Suspended","Rejected":"Rejected","Expired":"Expired","Cancelled":"Cancelled","earn":"Commission earned","approve":"Approved","freeze":"Frozen","release":"Released","reverse":"Reversed","reject":"Rejected","reserve":"Reserved for payout","unreserve":"Reservation released","pay":"Paid","block":"Blocked"
+  },
   "navbar": {
     "home": "Home",
     "about": "About",
@@ -19,7 +25,7 @@
     "subtitle": "Choose the option that best fits your needs",
     "partners": {
       "title": "Partners Program",
-      "description": "For individuals who want to promote the platform and earn money from referrals."
+      "description": "For creators who share content and track eligible views or app installs."
     },
     "learnMore": "Learn More"
   },
@@ -116,6 +122,11 @@
     "login": "Login"
   },
   "auth": {
+    "invalidInvite": "This invitation is invalid or no longer available.",
+    "continueWithoutInvite": "Sign up without an invitation",
+    "inviteCheckFailed": "We couldn't check this invitation. Check your connection and try again.",
+    "retryInvite": "Retry",
+    "invitedSignup": "You’re signing up with a promoter invitation.",
     "login": "Login",
     "signUp": "Sign Up",
     "email": "Email",
@@ -248,20 +259,20 @@
     "subtitle": "Find answers to common questions about MegaBox referral program and services",
     "items": {
       "q1": {
-        "question": "Why join the MegaBox referral program?",
-        "answer": "MegaBox is an innovative cloud storage app that offers 1024 GB of free lifetime cloud storage. Join the program and let's grow and succeed together."
+        "question": "What is a promoter invitation?",
+        "answer": "An invitation links a new account to the promoter who invited them. Content sharing links are separate."
       },
       "q2": {
-        "question": "How can I earn commissions?",
-        "answer": "You earn a commission every time a new user registers on MegaBox using the link you shared."
+        "question": "Do I earn a commission when someone signs up?",
+        "answer": "No. Registration and email confirmation do not earn commissions. When accrual is live, eligible views after referral approval can earn a commission until the referral expires."
       },
       "q3": {
-        "question": "How can I track my commission?",
-        "answer": "You will be able to view detailed reports about your commissions and the number of registrations through your shared link in the Admin Center."
+        "question": "Where can I track invitations?",
+        "answer": "Open the Referral program in the promoter dashboard to see registrations, referred promoters, terms and commission history."
       },
       "q4": {
         "question": "When and how do I get paid?",
-        "answer": "You can see reward details in the Admin Center and withdraw your rewards. (This feature will be available in July 2025.) We will provide a dashboard where you can access all payout information."
+        "answer": "Check your available balance in Earnings. You can request a withdrawal once your eligible content earnings have settled."
       },
       "q5": {
         "question": "What does it cost to join?",
@@ -638,7 +649,7 @@
     "fetchError": "Failed to fetch revenue data. Please try again later.",
     "errorTitle": "Error loading revenue data",
     "errorMessage": "Unable to load revenue data. Please try again later.",
-    "referralIncomeTitle": "10% of referral income",
+    "referralIncomeTitle": "Promoter invitations",
     "cpi": "cpi / USD",
     "install": "Install",
     "referralRevenue": "Referral revenue",
@@ -665,47 +676,7 @@
     "shareFiles": "Share Files"
   },
   "referral": {
-    "bannerTitle": "10% of referral income",
-    "getReferralLink": "Get Referral Link",
-    "referralRules": "Referral Rules",
-    "recommendedRules": "Recommended rules",
-    "refers": "Refers",
-    "todayRefers": "Today Refers",
-    "totalRefers": "Total Refers",
-    "referralRevenue": "Referral Revenue",
-    "todayReferralRevenue": "Today Referral Revenue",
-    "totalReferralRevenue": "Total Referral Revenue",
-    "linkDescription": "Share this link with your friends and earn money when they sign up!",
-    "copyLink": "Copy Link",
-    "copied": "Copied",
-    "linkCopied": "Link copied to clipboard!",
-    "copyFailed": "Failed to copy link",
-    "referUsers": "Refer Users",
-    "user": "User",
-    "todayReferral": "Today Referral",
-    "totalRef": "Total Referral",
-    "noReferUsers": "No refer users",
-    "noReferUsersMessage": "No users have been referred yet",
-    "close": "Close",
-    "ok": "OK",
-    "rule1": "Invite your friends",
-    "rule2": "Get 10% of referral income permanently",
-    "rule3": "The more invitations, the more income",
-    "rule4": "Increase your income with more invites",
-    "rule5": "Warning: False invitation behaviors will lead to account ban and withdrawal prohibition",
-    "fetchError": "Failed to fetch referral data. Please try again later.",
-    "errorTitle": "Error loading referral data",
-    "errorMessage": "Unable to load referral data. Please try again later.",
-    "confirmedRefers": "Confirmed Referrals",
-    "promoterRefers": "Promoter Referrals",
-    "status": "Status",
-    "role": "Account Type",
-    "joinedDate": "Joined Date",
-    "confirmed": "Confirmed",
-    "unconfirmed": "Unconfirmed",
-    "promoter": "Promoter",
-    "standard": "Standard",
-    "retry": "Retry"
+    "copyFailed": "Failed to copy link"
   },
   "adminAnalytics": {
     "title": "Admin Analytics",
@@ -1150,8 +1121,8 @@
         "desc": "The Megabox app offers an exceptional and seamless viewing experience for all types of videos."
       },
       "referrals": {
-        "title": "Referrals and Downloads",
-        "desc": "Earn money by referring new users to download the app via your sharing link."
+        "title": "Promoter invitations",
+        "desc": "Track who registered with your invitation and who became a promoter. Invitations do not pay commissions."
       },
       "viewEarnings": {
         "title": "View Earnings",
@@ -1353,7 +1324,7 @@
   "promotersPage": {
     "hero": {
       "title": "Promoters Program",
-      "description": "Join our promoters program and earn from every signup, view, and download. Share the platform and get rewarded for your efforts.",
+      "description": "Share content and earn from eligible activity under your promoter plan. Invitations are tracked separately.",
       "cta": "Start as Promoter",
       "welcome": {
         "title": "Welcome back, our valued promoter! 🎉",
@@ -1364,18 +1335,18 @@
     },
     "howItWorks": {
       "title": "How the Promoters Program Works",
-      "subtitle": "Simple and clear steps to get users and earn from every view or download.",
+      "subtitle": "Choose a plan, share your content and track eligible activity.",
       "step1": {
         "title": "Register as Promoter",
-        "desc": "Register with a free account and get your referral link in seconds."
+        "desc": "Create a free account, then join the promoter program and choose a plan."
       },
       "step2": {
         "title": "Share Your Link",
         "desc": "Share the link on social media, your blog, or with your audience."
       },
       "step3": {
-        "title": "Attract Views and Downloads",
-        "desc": "Every view or download from your link is automatically counted in your favor."
+        "title": "Track views or app installs",
+        "desc": "Only eligible activity on your content links counts toward your plan."
       },
       "step4": {
         "title": "Withdraw Your Earnings",
@@ -1394,11 +1365,11 @@
       },
       "trackViews": {
         "title": "Track Views",
-        "desc": "Monitor all views that come from your referral link in real-time."
+        "desc": "See eligible views on your shared content."
       },
       "trackDownloads": {
-        "title": "Track Downloads",
-        "desc": "See every download generated from your shared links and earn from each one."
+        "title": "Track app installs",
+        "desc": "App installs and file downloads are different. Check eligibility under your plan."
       }
     },
     "rewards": {
@@ -1420,15 +1391,15 @@
       },
       "views": {
         "title": "For Views",
-        "desc": "Get paid for every view generated from your shared links. The more views, the more you earn."
+        "desc": "The views plan counts eligible views on your shared content."
       },
       "downloads": {
-        "title": "For Downloads",
-        "desc": "Earn rewards for every file download that comes through your referral link."
+        "title": "App installs",
+        "desc": "The installs plan counts eligible app installs from content links, not file downloads."
       },
       "signups": {
-        "title": "For Signups",
-        "desc": "Receive bonuses for every new user who registers through your referral link."
+        "title": "Invitations",
+        "desc": "You can track signups through your invitation link. Signing up does not generate a bonus."
       }
     },
     "cta": {
@@ -2100,8 +2071,6 @@
     "noDailyData": "No revenue recorded in this date range",
     "noBreakdown": "No file earnings recorded yet",
     "referralLinkLabel": "Your Referral Link",
-    "referralUnavailableTitle": "Referral statistics are not yet available",
-    "referralUnavailableDesc": "You can share your referral link below to attribute new signups to your account. Detailed referral counts and referral revenue reporting are not currently exposed by the server.",
     "referralLinkMissing": "Referral link is not available for this account.",
     "enrollTitle": "Join the Promoter Program",
     "enrollSubtitle": "Choose a payout plan and accept the promoter privacy policy to start earning.",

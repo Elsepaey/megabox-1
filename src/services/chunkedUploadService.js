@@ -117,6 +117,8 @@ async function uploadChunkToPresignedUrl({ presignedUrl, blob, onProgress, fileI
 async function uploadChunkWithRetry(args) {
     let attempt = 0;
     while (true) {
+        if (cancelled.get(args.fileId)) throw new Error('Upload cancelled');
+        if (paused.get(args.fileId)) throw new Error('Upload paused');
         try {
             return await uploadChunkToPresignedUrl(args);
         } catch (err) {
@@ -187,6 +189,7 @@ export async function uploadFileChunked({
     let totalUploaded = initialUploadedBytes;
     let lastEtag = completedChunks.length ? completedChunks[completedChunks.length - 1].etag : null;
     const chunks = [...completedChunks];
+    let lastHeartbeat = 0;
 
     try {
         for (let partNumber = startFromPart; partNumber <= init.totalParts; partNumber += 1) {
@@ -207,10 +210,18 @@ export async function uploadFileChunked({
                 blob,
                 fileId,
                 onProgress: (sent) => {
+                    if (Date.now() - lastHeartbeat >= 300000) {
+                        lastHeartbeat = Date.now();
+                        api.post(`/files/${fileId}/upload-heartbeat`, null, {
+                            headers: { Authorization: `Bearer ${token}` },
+                        }).catch(() => console.warn('Upload heartbeat not confirmed'));
+                    }
                     if (onProgress) onProgress(partBaseProgress + sent, file.size);
                 },
             });
 
+            if (cancelled.get(fileId)) return { success: false, error: 'Upload cancelled', fileId };
+            if (paused.get(fileId)) return { success: false, error: 'Upload paused', fileId };
             lastEtag = etag;
             totalUploaded += blob.size;
             chunks.push({ partNumber, etag, size: blob.size });
@@ -257,6 +268,7 @@ export async function cancelUpload(fileId) {
     cancelled.set(fileId, true);
     activeControllers.get(fileId)?.abort();
     removePending(fileId);
+    await api.delete(`/files/${fileId}/upload`);
 }
 
 export function isUploadPaused(fileId) {
@@ -273,7 +285,7 @@ export function getPendingChunkedUploads() {
  */
 export async function resumeUpload({ pending, file, token, onProgress }) {
     if (file.size !== pending.totalBytes) {
-        removePending(pending.fileId);
+        await cancelUpload(pending.fileId);
         return { success: false, error: 'File has been modified', fileId: pending.fileId };
     }
 
@@ -281,7 +293,7 @@ export async function resumeUpload({ pending, file, token, onProgress }) {
     paused.set(pending.fileId, false);
 
     if (!pending.completedChunks?.length || pending.currentPartNumber <= 1) {
-        removePending(pending.fileId);
+        await cancelUpload(pending.fileId);
         return null; // caller should re-init from scratch
     }
 

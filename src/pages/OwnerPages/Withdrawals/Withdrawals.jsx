@@ -105,13 +105,15 @@ export default function Withdrawals() {
         return map[status] || status || '—';
     };
 
+    const needsReference = actionModal?.nextStatus === 'completed' && actionModal.row.referralMicros > 0;
+
     const handleConfirmAction = async (reason) => {
         if (!actionModal) return;
         const { row, nextStatus } = actionModal;
         const body =
             nextStatus === 'rejected'
                 ? { status: 'rejected', rejectionReason: reason }
-                : { status: nextStatus };
+                : { status: nextStatus, ...(needsReference && { paymentReference: reason }) };
 
         try {
             await financeAdmin.updateWithdrawalStatus(row._id, body);
@@ -328,9 +330,10 @@ export default function Withdrawals() {
                 description={modalDescription}
                 confirmLabel={modalConfirmLabel}
                 tone={actionModal?.nextStatus === 'rejected' ? 'danger' : 'primary'}
-                hideReason={actionModal?.nextStatus !== 'rejected'}
-                reasonRequired={actionModal?.nextStatus === 'rejected'}
-                maxLength={500}
+                hideReason={!needsReference && actionModal?.nextStatus !== 'rejected'}
+                reasonRequired={needsReference || actionModal?.nextStatus === 'rejected'}
+                reasonLabel={needsReference ? t('adminReferralFinance.reference') : undefined}
+                maxLength={needsReference ? 150 : 500}
                 onConfirm={handleConfirmAction}
                 onClose={() => setActionModal(null)}
             />
@@ -365,6 +368,10 @@ export default function Withdrawals() {
                                 label: t('staffWithdrawals.amount'),
                                 value: formatNumber(detailRow.amount, language),
                             },
+                            ...(detailRow.referralMicros > 0 ? [
+                                { label: t('adminReferralFinance.funded'), value: `${(detailRow.referralMicros / 1e6).toFixed(6)} USD` },
+                                { label: t('adminReferralFinance.reference'), value: detailRow.paymentReference },
+                            ] : []),
                             {
                                 label: t('staffCommon.status'),
                                 value: (

@@ -50,27 +50,44 @@ const GoogleCallback = () => {
                 error = urlParams.get('error') || urlHash.get('error');
             }
 
+            const hashParams = new URLSearchParams(window.location.hash.substring(1));
+            const state = searchParams.get('state') || hashParams.get('state');
+            let flow = null;
+            try {
+                flow = JSON.parse(sessionStorage.getItem('googleOAuthFlow'));
+            } catch {
+                // An unreadable flow cannot be associated with an invitation.
+            }
+            sessionStorage.removeItem('googleOAuthFlow');
+
             // Clean up OAuth token/error from URL before redirecting
             window.history.replaceState({}, document.title, '/auth/callback');
 
+            const returnPath = flow?.referralCode
+                ? `/register?ref=${encodeURIComponent(flow.referralCode)}`
+                : '/login';
+            if (!flow?.state || flow.state !== state || !(flow.expiresAt > Date.now())) {
+                toast.error('Google sign-in session expired. Please try again.', ToastOptions('error'));
+                navigate(returnPath, { replace: true });
+                return;
+            }
+
             if (accessToken) {
                 try {
-                    let privacyPolicyVersion = null;
-                    try {
-                        const policyRes = await privacyTermsService.getPrivacyPolicy();
-                        if (
-                            policyRes?.policy?.version !== undefined &&
-                            policyRes?.policy?.version !== null
-                        ) {
-                            privacyPolicyVersion = Number(policyRes.policy.version);
+                    let privacyPolicyVersion = flow.privacyPolicyVersion;
+                    if (!flow.signup) {
+                        try {
+                            const policyRes = await privacyTermsService.getPrivacyPolicy();
+                            privacyPolicyVersion = policyRes?.policy?.version;
+                        } catch {
+                            // The API still enforces any active policy when no version is sent.
                         }
-                    } catch {
-                        // Proceed without version if no active policy exists
                     }
 
                     const data = await authService.loginWithGmail(
                         accessToken,
                         privacyPolicyVersion,
+                        flow.referralCode,
                     );
 
                     if (data?.accessToken) {
@@ -85,14 +102,14 @@ const GoogleCallback = () => {
                             data?.message || 'Failed to login with Google. Please try again.',
                             ToastOptions('error'),
                         );
-                        navigate('/login', { replace: true });
+                        navigate(returnPath, { replace: true });
                     }
                 } catch (err) {
                     toast.error(
                         err?.message || 'An error occurred during Google login. Please try again.',
                         ToastOptions('error'),
                     );
-                    navigate('/login', { replace: true });
+                    navigate(returnPath, { replace: true });
                 }
             } else if (error) {
                 if (error === 'redirect_uri_mismatch') {
@@ -103,9 +120,9 @@ const GoogleCallback = () => {
                 } else {
                     toast.error('Google Login Failed: ' + error, ToastOptions('error'));
                 }
-                navigate('/login', { replace: true });
+                navigate(returnPath, { replace: true });
             } else {
-                navigate('/login', { replace: true });
+                navigate(returnPath, { replace: true });
             }
         };
 

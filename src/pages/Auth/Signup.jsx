@@ -3,7 +3,6 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 // eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
-import GoogleIcon from "./GoogleIcon";
 import { RiEyeFill, RiEyeCloseLine } from "react-icons/ri";
 import GoogleLoginButton from './GoogleLoginButton';
 import { useLanguage } from '../../context/LanguageContext';
@@ -11,7 +10,7 @@ import PrivacyTermsModal from '../../components/PrivacyTermsModal/PrivacyTermsMo
 import { privacyTermsService } from '../../services';
 import "./Auth.scss";
 
-const Signup = ({ onLogin, onConfirmMail, loading, error }) => {
+const Signup = ({ onLogin, onConfirmMail, loading, error, referralCode = null }) => {
   const { t, language } = useLanguage();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -94,6 +93,7 @@ const Signup = ({ onLogin, onConfirmMail, loading, error }) => {
         >
           {t('auth.signUp')}
         </motion.h2>
+        {referralCode && <p className="text-white mb-4">{t('auth.invitedSignup')}</p>}
         {error && (
           <motion.div
             className="auth-error"
@@ -109,7 +109,7 @@ const Signup = ({ onLogin, onConfirmMail, loading, error }) => {
           validationSchema={validationSchema}
           onSubmit={handleSubmit}
         >
-          {({ isSubmitting, errors }) => (
+          {({ isSubmitting, errors, values }) => (
             <Form className="auth-form">
               <motion.div
                 className="auth-field"
@@ -259,7 +259,7 @@ const Signup = ({ onLogin, onConfirmMail, loading, error }) => {
                   {loading ? t('auth.loading') : t('auth.signUp')}
                 </motion.button>
 
-                <GoogleLoginButton SignUp={true} />
+                <GoogleLoginButton SignUp referralCode={referralCode} disabled={!values.acceptedPrivacy} privacyPolicyVersion={privacyPolicyVersion} />
               </div>
 
             </Form>

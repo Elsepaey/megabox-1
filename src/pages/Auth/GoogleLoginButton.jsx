@@ -6,7 +6,7 @@ import GoogleIcon from './GoogleIcon';
 // Web application client ID (correctly configured)
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '778654516378-r2qfdvpph3qnhe618e5dj4mju8i9ip49.apps.googleusercontent.com';
 
-const GoogleLoginButton = ({ SignUp }) => {
+const GoogleLoginButton = ({ SignUp, referralCode = null, disabled = false, privacyPolicyVersion }) => {
     const [isProcessing, setIsProcessing] = useState(false);
 
     // Direct Google OAuth redirect - no library needed
@@ -20,12 +20,21 @@ const GoogleLoginButton = ({ SignUp }) => {
         const redirectUri = window.location.origin + '/auth/callback';
         const scope = 'openid email profile';
         const responseType = 'token';
+        const state = crypto.randomUUID();
+        sessionStorage.setItem('googleOAuthFlow', JSON.stringify({
+            state,
+            expiresAt: Date.now() + 15 * 60_000,
+            signup: !!SignUp,
+            privacyPolicyVersion,
+            referralCode: SignUp ? referralCode : null,
+        }));
 
         const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?` +
             `client_id=${encodeURIComponent(GOOGLE_CLIENT_ID)}&` +
             `redirect_uri=${encodeURIComponent(redirectUri)}&` +
             `response_type=${responseType}&` +
             `scope=${encodeURIComponent(scope)}&` +
+            `state=${encodeURIComponent(state)}&` +
             `include_granted_scopes=true`;
 
         // Redirect to Google
@@ -34,9 +43,10 @@ const GoogleLoginButton = ({ SignUp }) => {
 
     return (
         <button
+            type="button"
             className="auth-btn auth-btn-primary auth-btn-primary-google"
             onClick={handleGoogleLogin}
-            disabled={isProcessing}
+            disabled={isProcessing || disabled}
         >
             <GoogleIcon />
             {isProcessing ? "Processing..." : (SignUp ? "Sign up" : "Sign in") + " with Google"}

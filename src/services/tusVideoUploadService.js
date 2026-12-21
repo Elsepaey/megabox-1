@@ -1,6 +1,7 @@
 // Requires `tus-js-client`. Run: npm install tus-js-client
 import * as tus from 'tus-js-client';
 import { UploadConfig, pickTusChunkSize } from './uploadConfig';
+import { api } from './apiConfig';
 
 const PENDING_KEY = 'megabox.pendingTusUploads';
 
@@ -63,6 +64,7 @@ function buildHeaders(tusHeaders) {
 function attemptOnce({ file, tusUrl, fileId, tusHeaders, folderId, channelId, onProgress }) {
     return new Promise((resolve) => {
         const chunkSize = pickTusChunkSize(file.size);
+        let lastHeartbeat = 0;
 
         upsertPending({
             fileId,
@@ -86,11 +88,16 @@ function attemptOnce({ file, tusUrl, fileId, tusHeaders, folderId, channelId, on
                 filetype: file.type || 'application/octet-stream',
             },
             onProgress: (bytesUploaded, bytesTotal) => {
-                if (paused.get(fileId)) return;
+                if (activeUploads.get(fileId)?.upload !== upload || paused.get(fileId)) return;
+                if (Date.now() - lastHeartbeat >= 300000) {
+                    lastHeartbeat = Date.now();
+                    api.post(`/files/${fileId}/upload-heartbeat`).catch(() => console.warn('Video heartbeat not confirmed'));
+                }
                 if (onProgress) onProgress(bytesUploaded, bytesTotal || file.size);
                 patchPending(fileId, { uploadedBytes: bytesUploaded });
             },
             onSuccess: () => {
+                if (activeUploads.get(fileId)?.upload !== upload) return;
                 if (onProgress) onProgress(file.size, file.size);
                 activeUploads.delete(fileId);
                 paused.delete(fileId);
@@ -98,6 +105,7 @@ function attemptOnce({ file, tusUrl, fileId, tusHeaders, folderId, channelId, on
                 resolve({ success: true, fileId });
             },
             onError: (error) => {
+                if (activeUploads.get(fileId)?.upload !== upload) return;
                 activeUploads.delete(fileId);
                 if (paused.get(fileId)) {
                     resolve({ success: false, error: 'Upload paused', fileId });
@@ -111,7 +119,7 @@ function attemptOnce({ file, tusUrl, fileId, tusHeaders, folderId, channelId, on
             },
         });
 
-        activeUploads.set(fileId, upload);
+        activeUploads.set(fileId, { upload, resolve });
         paused.set(fileId, false);
         upload.start();
     });
@@ -148,37 +156,40 @@ export async function uploadVideo({
         attempt += 1;
         const base = UploadConfig.tusRetryDelayMs * (1 << (attempt - 1));
         const jitter = Math.floor(Math.random() * (base / 2));
-        await new Promise((r) => setTimeout(r, base + jitter));
+        // Keep an interruptible handle during backoff too. Cancellation must
+        // not start a fresh upload against a reservation already released.
+        const interrupted = await new Promise((resolve) => {
+            const timer = setTimeout(() => resolve(null), base + jitter);
+            activeUploads.set(fileId, {
+                resolve: (value) => { clearTimeout(timer); resolve(value); },
+            });
+        });
+        if (interrupted) return interrupted;
     }
     return { success: false, error: 'Max retries exceeded', fileId };
 }
 
 export function pauseVideoUpload(fileId) {
-    const upload = activeUploads.get(fileId);
-    if (!upload) return false;
+    const active = activeUploads.get(fileId);
+    if (!active) return false;
     paused.set(fileId, true);
-    try {
-        upload.abort(false); // false → keep server state for resume
-    } catch (e) {
-        console.warn('TUS pause failed', e);
-        paused.set(fileId, false);
-        return false;
-    }
+    active.upload?.abort(false).catch(error => console.warn('TUS pause failed', error));
+    activeUploads.delete(fileId);
+    active.resolve({ success: false, error: 'Upload paused', fileId });
     return true;
 }
 
 export async function cancelVideoUpload(fileId) {
-    const upload = activeUploads.get(fileId);
-    if (upload) {
-        try {
-            await upload.abort(true);
-        } catch {
-            /* ignore */
-        }
-    }
+    const active = activeUploads.get(fileId);
     activeUploads.delete(fileId);
     paused.delete(fileId);
     removePending(fileId);
+    if (active) {
+        // The backend owns provider cleanup. Local abort does not fire onError.
+        active.upload?.abort(false).catch(error => console.warn('TUS abort failed', error));
+        active.resolve({ success: false, error: 'Upload cancelled', fileId });
+    }
+    await api.delete(`/files/${fileId}/upload`);
 }
 
 export async function resumeVideoUpload({ file, fileId, onProgress }) {
@@ -187,7 +198,7 @@ export async function resumeVideoUpload({ file, fileId, onProgress }) {
         return { success: false, error: 'No pending upload to resume', fileId };
     }
     if (file.size !== pending.totalBytes) {
-        removePending(fileId);
+        await cancelVideoUpload(fileId);
         return { success: false, error: 'File has been modified', fileId };
     }
     return uploadVideo({

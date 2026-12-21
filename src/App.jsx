@@ -4,7 +4,6 @@ import { AuthProvider, useAuth } from './context/AuthContext'
 import LanguageRoute from './components/LanguageRoute/LanguageRoute'
 import LandingPage from './pages/LandingPage'
 import Login from './pages/Auth/Login'
-import Signup from './pages/Auth/Signup'
 import ConfirmEmail from './pages/Auth/ConfirmEmail'
 import ForgotPasswordEmail from './pages/Auth/ForgotPasswordEmail'
 import ForgotPasswordReset from './pages/Auth/ForgotPasswordReset'
@@ -40,6 +39,7 @@ const UserDetail = lazy(() => import('./pages/OwnerPages/Users/UserDetail'))
 const UserStats = lazy(() => import('./pages/OwnerPages/UserStats/UserStats'))
 const Storage = lazy(() => import('./pages/OwnerPages/Storage/Storage'))
 const Promoters = lazy(() => import('./pages/OwnerPages/Promoters/Promoters'))
+const AdminReferrals = lazy(() => import('./pages/OwnerPages/Referrals/Referrals'))
 const PromoterDetail = lazy(() => import('./pages/OwnerPages/Promoters/PromoterDetail'))
 const Reports = lazy(() => import('./pages/OwnerPages/Reports/Reports'))
 const ReportDetail = lazy(() => import('./pages/OwnerPages/Reports/ReportDetail'))
@@ -151,30 +151,6 @@ const LoginRoute = () => (
   </AuthWrapper>
 );
 
-const SignupRoute = () => (
-  <AuthWrapper>
-    {({ navigate, auth }) => (
-      <Signup
-        onLogin={() => navigate('/login')}
-        onConfirmMail={async (values) => {
-          const success = await auth.signup(
-            values.username,
-            values.email,
-            values.password,
-            values.confirmationPassword,
-            values.privacyPolicyVersion
-          );
-          if (success) {
-            navigate('/confirm-email');
-          }
-        }}
-        loading={auth.loading}
-        error={auth.error}
-      />
-    )}
-  </AuthWrapper>
-);
-
 const ConfirmEmailRoute = () => (
   <AuthWrapper>
     {({ navigate, auth }) => (
@@ -224,28 +200,6 @@ const ForgotPasswordResetRoute = () => (
   </AuthWrapper>
 );
 
-const SignupForMoneyRoute = () => (
-  <AuthWrapper>
-    {({ navigate, auth }) => (
-      <SignupForMoney
-        onLogin={() => navigate('/login')}
-        onSignup={async (values) => {
-          const success = await auth.signup(
-            values.username,
-            values.email,
-            values.password
-          );
-          if (success) {
-            navigate('/confirm-email');
-          }
-        }}
-        loading={auth.loading}
-        error={auth.error}
-      />
-    )}
-  </AuthWrapper>
-);
-
 const RegisterRoute = () => (
   <AuthWrapper>
     {({ navigate, auth }) => {
@@ -258,18 +212,12 @@ const RegisterRoute = () => (
           refCode={ref}
           onLogin={() => navigate('/login')}
           onConfirmMail={async (values) => {
-            const success = await auth.signupWithRef(
-              values.username,
-              values.email,
-              values.password,
-              values.confirmationPassword,
-              ref,
-              values.privacyPolicyVersion
-            );
+            const success = await auth.signup(values);
 
             if (success) {
               navigate('/confirm-email');
             }
+            return success;
           }}
           loading={auth.loading}
           error={auth.error}
@@ -408,7 +356,7 @@ const AppRouter = () => {
     },
     {
       path: "/signup",
-      element: <SignupRoute />
+      element: <RegisterRoute />
     },
     {
       path: "/auth/callback",
@@ -637,6 +585,7 @@ const AppRouter = () => {
         { path: "UserStats", element: staffPage(UserStats) },
         { path: "Storage", element: staffPage(Storage) },
         { path: "AllPromoters", element: staffPage(Promoters) },
+        { path: "Referrals", element: staffPage(AdminReferrals) },
         { path: "Promoter/:id", element: staffPage(PromoterDetail) },
         { path: "Reports", element: staffPage(Reports) },
         { path: "Reports/:id", element: staffPage(ReportDetail) },

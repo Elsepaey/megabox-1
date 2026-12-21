@@ -1,0 +1,17 @@
+{
+  "adminReferralCampaigns": {
+    "title": "Referral campaigns",
+    "softHint": "Budgets are soft: gross live commissions close new registrations at the threshold, but pending and active relationships continue earning and can exceed it. Reversals do not reduce gross.",
+    "create": "Create campaign", "edit": "Edit campaign", "empty": "No campaigns yet.", "revision": "Version",
+    "name": "Campaign name", "priority": "Priority (higher wins)", "members": "Target inviter IDs (comma, space or line separated; empty means everyone)",
+    "startsAt": "Starts (local time, inclusive)", "endsAt": "Ends (local time, exclusive)",
+    "rate": "Commission rate % (empty uses policy)", "duration": "Duration days (empty uses policy)",
+    "cap": "Lifetime enrollment cap (0 = unlimited)", "budget": "Soft gross budget USD (0 = unlimited)",
+    "reason": "Reason (3–500 characters)", "preview": "Preview impact", "publish": "Publish campaign", "cancel": "Close",
+    "impact": "Impact preview", "eligible": "Eligible inviters in target", "existing": "Existing relationships in target",
+    "enrolled": "Campaign enrollments", "gross": "Gross live commissions", "impactHint": "These counts describe the target, not predicted registrations. Existing relationships are not changed. Equal-priority schedules cannot overlap for any inviter.",
+    "conflicts": "Conflicting campaigns", "saved": "Campaign published.", "failed": "Request failed.",
+    "stale": "The campaign or schedule changed. Reload and preview again.", "validation": "Check the fields, dates, member IDs and reason.",
+    "history": "Campaign history", "changes": "Changes"
+  }
+}

@@ -1,6 +1,7 @@
 import { toast } from 'react-toastify';
 import { ToastOptions } from '../helpers/ToastOptions';
 import { api } from './apiConfig';
+import { referralDeviceHeader } from './referralDevice';
 
 function getLang() {
     const match = document.cookie.match(/(?:^|;\s*)language=([^;]+)/);
@@ -55,40 +56,20 @@ export const authService = {
         }
     },
 
-    signup: async (username, email, password, confirmPassword, privacyPolicyVersion = null) => {
-        try {
-            const payload = { username, email, password, confirmPassword };
-            // Only include privacyPolicyVersion if it's a number (not null/undefined)
-            if (privacyPolicyVersion !== null && privacyPolicyVersion !== undefined) {
-                payload.privacyPolicyVersion = privacyPolicyVersion;
-            }
-            const { data } = await api.post(
-                '/auth/signup',
-                payload,
-                langParams(),
-            );
-            toast.success(
-                'Account created successfully! Please check your email for verification.',
-                ToastOptions('success'),
-            );
-            return data;
-        } catch (error) {
-            toast.error(
-                error.response?.data?.message || 'Signup failed. Please try again.',
-                ToastOptions('error'),
-            );
-            throw error.response?.data || error.message;
-        }
+    resolveReferral: async (referralCode) => {
+        if (!/^(?:[a-f\d]{24}|[a-f\d]{32})$/i.test(referralCode)) return { valid: false };
+        const { data } = await api.post('/referrals/resolve', { referralCode });
+        return data;
     },
 
-    signupWithRef: async (username, email, password, confirmPassword, ref, privacyPolicyVersion = null) => {
+    signup: async ({ username, email, password, confirmationPassword, referralCode, privacyPolicyVersion }) => {
         try {
             const payload = {
                 username,
                 email,
                 password,
-                confirmPassword,
-                ...(ref ? { referralCode: ref } : {}),
+                confirmPassword: confirmationPassword,
+                ...(referralCode ? { referralCode } : {}),
             };
             // Only include privacyPolicyVersion if it's a number (not null/undefined)
             if (privacyPolicyVersion !== null && privacyPolicyVersion !== undefined) {
@@ -97,7 +78,7 @@ export const authService = {
             const { data } = await api.post(
                 '/auth/signup',
                 payload,
-                langParams(),
+                { ...langParams(), headers: referralDeviceHeader(referralCode) },
             );
             toast.success(
                 'Account created successfully! Please check your email for verification.',
@@ -210,16 +191,16 @@ export const authService = {
      * Google login — new backend endpoint is /auth/google/register (was
      * /auth/loginWithGmail). Accepts `{ accessToken, privacyPolicyVersion? }`.
      */
-    loginWithGmail: async (accessToken, privacyPolicyVersion = null) => {
+    loginWithGmail: async (accessToken, privacyPolicyVersion = null, referralCode = null) => {
         try {
-            const payload = { accessToken };
+            const payload = { accessToken, ...(referralCode ? { referralCode } : {}) };
             if (privacyPolicyVersion !== null && privacyPolicyVersion !== undefined) {
                 payload.privacyPolicyVersion = privacyPolicyVersion;
             }
             const { data } = await api.post(
                 '/auth/google/register',
                 payload,
-                langParams(),
+                { ...langParams(), headers: referralDeviceHeader(referralCode) },
             );
             return data;
         } catch (error) {
