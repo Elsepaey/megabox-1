@@ -13,7 +13,7 @@ import {
     ReasonModal,
     StatusBadge,
 } from '../_shared/AdminUI';
-import { formatMb, formatNumber } from '../_shared/formatters';
+import { formatDate, formatMb, formatNumber } from '../_shared/formatters';
 
 const TYPE_TONE = {
     free: 'neutral',
@@ -22,6 +22,26 @@ const TYPE_TONE = {
     lifetime: 'warning',
 };
 
+const OFFER_TONE = { scheduled: 'info', live: 'success', ended: 'neutral' };
+
+// Mirrors planAt() in the backend, which decides what customers see and pay.
+function offerStatus(plan) {
+    const { start_date: start, end_date: end } = plan.offer_period ?? {};
+    if (!start || !end) return null;
+    const now = Date.now();
+    if (now < new Date(start).getTime()) return 'scheduled';
+    return now < new Date(end).getTime() ? 'live' : 'ended';
+}
+
+// Date → value for <input type="datetime-local">, in the staff member's time zone.
+function toLocalInput(value) {
+    if (!value) return '';
+    const date = new Date(value);
+    return new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+        .toISOString()
+        .slice(0, 16);
+}
+
 function emptyForm() {
     return {
         name: '',
@@ -29,6 +49,9 @@ function emptyForm() {
         price: '',
         old_price: '',
         offer: '',
+        timed: false,
+        offer_start: '',
+        offer_end: '',
         days: '30',
         storage_limit_mb: '',
         is_active: true,
@@ -46,6 +69,9 @@ function formFromPlan(plan) {
                 ? String(plan.old_price)
                 : '',
         offer: plan.offer ?? '',
+        timed: Boolean(plan.offer_period?.end_date),
+        offer_start: toLocalInput(plan.offer_period?.start_date),
+        offer_end: toLocalInput(plan.offer_period?.end_date),
         days: plan.days !== undefined && plan.days !== null ? String(plan.days) : '',
         storage_limit_mb:
             plan.storage_limit_mb !== undefined && plan.storage_limit_mb !== null
@@ -158,6 +184,22 @@ export default function Plans() {
             return;
         }
 
+        let offerPeriod = null;
+        if (form.timed) {
+            const start = new Date(form.offer_start);
+            const end = new Date(form.offer_end);
+            // Written so that a missing date fails too.
+            if (!(start < end)) {
+                setFormError(t('staffPlans.validationOfferPeriod'));
+                return;
+            }
+            if (oldPrice === undefined || oldPrice <= price) {
+                setFormError(t('staffPlans.validationOfferOldPrice'));
+                return;
+            }
+            offerPeriod = { start_date: start.toISOString(), end_date: end.toISOString() };
+        }
+
         const payload = {
             name,
             price,
@@ -173,9 +215,15 @@ export default function Plans() {
             }
         } else {
             payload.offer = trimmedOffer;
+            // null clears a value that was set before.
+            payload.old_price = oldPrice ?? null;
+            payload.offer_period = offerPeriod;
         }
         if (oldPrice !== undefined) {
             payload.old_price = oldPrice;
+        }
+        if (offerPeriod) {
+            payload.offer_period = offerPeriod;
         }
 
         setFormError(null);
@@ -257,6 +305,25 @@ export default function Plans() {
                     )}
                 </div>
             ),
+        },
+        {
+            key: 'offer_period',
+            header: t('staffPlans.offerPeriod'),
+            render: (row) => {
+                const status = offerStatus(row);
+                if (!status) return row.offer ? t('staffPlans.offerNoEnd') : '—';
+                return (
+                    <div>
+                        <StatusBadge tone={OFFER_TONE[status]}>
+                            {t(`staffPlans.offerStatus_${status}`)}
+                        </StatusBadge>
+                        <div style={{ fontSize: '0.75rem', opacity: 0.75 }}>
+                            {formatDate(row.offer_period.start_date, language)} –{' '}
+                            {formatDate(row.offer_period.end_date, language)}
+                        </div>
+                    </div>
+                );
+            },
         },
         {
             key: 'days',
@@ -454,6 +521,59 @@ export default function Plans() {
                             />
                         </label>
                     </div>
+
+                    <label className="admin-field admin-field--checkbox">
+                        <input
+                            type="checkbox"
+                            checked={form.timed}
+                            onChange={(e) =>
+                                setForm((p) => ({
+                                    ...p,
+                                    timed: e.target.checked,
+                                    offer_start: p.offer_start || toLocalInput(new Date()),
+                                }))
+                            }
+                        />
+                        <span>{t('staffPlans.timedOffer')}</span>
+                    </label>
+
+                    {form.timed && (
+                        <>
+                            <div className="admin-form-grid">
+                                <label className="admin-field">
+                                    <span className="admin-field__label">
+                                        {t('staffPlans.offerStart')}
+                                    </span>
+                                    <input
+                                        type="datetime-local"
+                                        className="admin-input"
+                                        value={form.offer_start}
+                                        onChange={(e) =>
+                                            setForm((p) => ({ ...p, offer_start: e.target.value }))
+                                        }
+                                        required
+                                    />
+                                </label>
+                                <label className="admin-field">
+                                    <span className="admin-field__label">
+                                        {t('staffPlans.offerEnd')}
+                                    </span>
+                                    <input
+                                        type="datetime-local"
+                                        className="admin-input"
+                                        value={form.offer_end}
+                                        onChange={(e) =>
+                                            setForm((p) => ({ ...p, offer_end: e.target.value }))
+                                        }
+                                        required
+                                    />
+                                </label>
+                            </div>
+                            <span className="admin-field__hint" style={{ alignSelf: 'flex-start' }}>
+                                {t('staffPlans.timedOfferHint')}
+                            </span>
+                        </>
+                    )}
 
                     <label className="admin-field admin-field--checkbox">
                         <input

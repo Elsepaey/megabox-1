@@ -18,6 +18,7 @@ import { premiumService } from '../../services/premiumService';
 import { useLanguage } from '../../context/LanguageContext';
 import Loading from '../../components/Loading/Loading';
 import Footer from '../../components/Footer/Footer';
+import OfferCountdown from './OfferCountdown';
 import './Premium.scss';
 
 const ALLOWED_IMAGE_TYPES = new Set([
@@ -231,7 +232,8 @@ export default function Premium() {
         navigate('/');
     };
 
-    const activePlan = selectedPlan || (plans.length > 0 ? plans[0] : null);
+    // Looked up in the current list, as its price changes when an offer ends.
+    const activePlan = plans.find((p) => p._id === selectedPlan?._id) || plans[0] || null;
 
     return (
         <>
@@ -367,6 +369,15 @@ export default function Premium() {
                                                 <div className="premium-page__plan-old-price">
                                                     ${oldPrice}
                                                 </div>
+                                            )}
+
+                                            {plan.offer_period?.end_date && (
+                                                <OfferCountdown
+                                                    endsAt={plan.offer_period.end_date}
+                                                    onEnd={() =>
+                                                        queryClient.invalidateQueries(['premium-plans'])
+                                                    }
+                                                />
                                             )}
 
                                             {isYearly && plan.price && (
