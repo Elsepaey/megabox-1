@@ -216,8 +216,12 @@ export default function Plans() {
         } else {
             payload.offer = trimmedOffer;
             // null clears a value that was set before.
-            payload.old_price = oldPrice ?? null;
-            payload.offer_period = offerPeriod;
+            if (editorState?.plan?.old_price != null) {
+                payload.old_price = null;
+            }
+            if (editorState?.plan?.offer_period) {
+                payload.offer_period = null;
+            }
         }
         if (oldPrice !== undefined) {
             payload.old_price = oldPrice;
