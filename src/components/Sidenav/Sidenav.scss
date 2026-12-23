@@ -127,7 +127,8 @@
 // ===========================
 // SIDEBAR NAVIGATION - FIXED VERSION
 // ===========================
-aside {
+// Scoped to the customer sidenav: a bare `aside` selector also hits the admin drawer.
+aside.allnav {
     position: relative;
 
     @media (min-width: 768px) {
