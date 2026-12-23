@@ -92,6 +92,11 @@
     --a-shadow-pop: 0 20px 45px -12px rgba(0, 0, 0, 0.6);
 }
 
+// Global styles make html, body and #root all scroll containers, which stops the sticky
+// sidebar and top bar from sticking. Let only html scroll under the shell.
+body:has(.admin-shell),
+#root:has(.admin-shell) { overflow: visible; }
+
 // ---------- Sidebar ----------
 .admin-sidebar {
     position: sticky;
@@ -361,6 +366,7 @@
         inset-block: 0;
         inset-inline-start: 0;
         width: min(312px, 86vw);
+        height: 100dvh; // keep the footer above the mobile browser bar
         box-shadow: var(--a-shadow-pop);
         transform: translateX(-105%);
         transition: transform 0.22s ease;

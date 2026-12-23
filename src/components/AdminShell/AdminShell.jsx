@@ -34,10 +34,10 @@ export default function AdminShell() {
         window.scrollTo(0, 0);
     }, [pathname]);
 
-    // Keep the page from scrolling behind the open drawer.
+    // Keep the page from scrolling behind the open drawer (html is the scroller).
     useEffect(() => {
-        document.body.style.overflow = menuOpen ? 'hidden' : '';
-        return () => { document.body.style.overflow = ''; };
+        document.documentElement.style.overflow = menuOpen ? 'hidden' : '';
+        return () => { document.documentElement.style.overflow = ''; };
     }, [menuOpen]);
 
     const closeMenu = useCallback(() => setMenuOpen(false), []);
