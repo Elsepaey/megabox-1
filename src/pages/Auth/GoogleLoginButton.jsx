@@ -4,7 +4,7 @@ import GoogleIcon from './GoogleIcon';
 
 // Google OAuth Client ID - can be moved to environment variable
 // Web application client ID (correctly configured)
-const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '778654516378-r2qfdvpph3qnhe618e5dj4mju8i9ip49.apps.googleusercontent.com';
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '1082114024710-eo75s79apnd26k7rcn3hf06isfribr2j.apps.googleusercontent.com';
 
 const GoogleLoginButton = ({ SignUp, referralCode = null, disabled = false, privacyPolicyVersion }) => {
     const [isProcessing, setIsProcessing] = useState(false);
