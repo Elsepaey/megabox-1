@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { authStorage } from './authStorage';
 
-export const API_ROOT = (import.meta.env.VITE_API_ROOT || 'https://mega-box-production.up.railway.app').replace(/\/+$/, '');
+export const API_ROOT = (import.meta.env.VITE_API_ROOT || 'https://mega-box-production-1d252e1a.up.railway.app').replace(/\/+$/, '');
 export const API_URL = `${API_ROOT}/api`;
 
 export const api = axios.create({
