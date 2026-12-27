@@ -120,8 +120,8 @@ const Footer = () => {
           <div className="space-y-3">
             <div className="flex items-center space-x-3">
               <FiMail className="w-4 h-4 text-primary-300 flex-shrink-0" />
-              <a href="mailto:support@megabox.com" className="footer__link text-sm hover:text-white transition-colors duration-200">
-                support@megabox.com
+              <a href="mailto:support@1024megabox.com" className="footer__link text-sm hover:text-white transition-colors duration-200">
+                support@1024megabox.com
               </a>
             </div>
             <div className="flex items-center space-x-3">

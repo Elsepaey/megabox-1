@@ -32,7 +32,7 @@ export default function Contact() {
                             <h2>{t('contact.emailTitle')}</h2>
                             <p>{t('contact.emailDesc')}</p>
                             <div className="contact-card__email">
-                                <a href="mailto:support@megaboxapp.com">
+                                <a href="mailto:support@1024megabox.com">
                                     {t('contact.emailValue')}
                                 </a>
                             </div>

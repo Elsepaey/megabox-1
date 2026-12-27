@@ -144,8 +144,8 @@ const AccountDeletion = () => {
                                     <h2>{t('accountDeletion.contactTitle')}</h2>
                                     <p>
                                         {t('accountDeletion.contactDesc')}{" "}
-                                        <a href="mailto:support@megaboxapp.com">
-                                            support@megaboxapp.com
+                                        <a href="mailto:support@1024megabox.com">
+                                            support@1024megabox.com
                                         </a>
                                     </p>
                                 </div>
@@ -157,8 +157,8 @@ const AccountDeletion = () => {
                                 <p>{t('accountDeletion.requestReceivedDesc')}</p>
                                 <p className="support-email">
                                     {t('accountDeletion.contactSupport')}{" "}
-                                    <a href="mailto:support@megaboxapp.com">
-                                        support@megaboxapp.com
+                                    <a href="mailto:support@1024megabox.com">
+                                        support@1024megabox.com
                                     </a>
                                 </p>
                             </div>

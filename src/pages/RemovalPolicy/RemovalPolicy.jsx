@@ -88,8 +88,8 @@ export default function RemovalGuidelines() {
                             <p>{t('removal.otherIP2')}</p>
                             <p>
                                 <strong>
-                                    <a href="mailto:copyrightresponse@megaboxapp.com">
-                                        📧 copyrightresponse@megaboxapp.com
+                                    <a href="mailto:copyrightresponse@1024megabox.com">
+                                        📧 copyrightresponse@1024megabox.com
                                     </a>
                                 </strong>
                             </p>

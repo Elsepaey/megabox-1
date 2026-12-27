@@ -162,8 +162,8 @@ const PrivacyPolicy = () => {
                         <p>{t('privacy.contactDesc')}</p>
                         <p>
                             {t('privacy.contactEmail')}{" "}
-                            <a href="mailto:support@megaboxapp.com">
-                                support@megaboxapp.com
+                            <a href="mailto:support@1024megabox.com">
+                                support@1024megabox.com
                             </a>
                         </p>
                         <p>{t('privacy.contactResponse')}</p>
