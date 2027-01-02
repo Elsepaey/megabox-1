@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { FaTimes, FaShieldAlt } from 'react-icons/fa';
 import { useLanguage } from '../../context/LanguageContext';
 import './PrivacyTermsModal.scss';
@@ -100,14 +100,14 @@ export default function PrivacyTermsModal({ isOpen, onClose }) {
 
   return (
     <AnimatePresence>
-      <motion.div
+      <Motion.div
         className="privacy-terms-backdrop"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
       >
-        <motion.div
+        <Motion.div
           className="privacy-terms-modal"
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -157,8 +157,8 @@ export default function PrivacyTermsModal({ isOpen, onClose }) {
               {t('auth.close') || 'Close'}
             </button>
           </div>
-        </motion.div>
-      </motion.div>
+        </Motion.div>
+      </Motion.div>
     </AnimatePresence>
   );
 }
